@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mari Belajar Melupakannya</title>
+    <style>
+        /* Desain Dasar & Warna Tema Biru */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #e0f0ff;
+        }
+
+        /* Area Tombol */
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Tombol Mau */
+        #btn-mau {
+            background-color: #00d2fc;
+            color: #0f2027;
+        }
+
+        #btn-mau:hover {
+            background-color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        /* Tombol Tidak (Akan berpindah secara absolut saat diinteraksi) */
+        #btn-tidak {
+            background-color: #ff4757;
+            color: white;
+            position: absolute;
+            /* Posisi awal di sisi kanan wrapper tombol */
+            right: 25%; 
+        }
+
+        /* Fitur Speaker / Audio Toggle */
+        .speaker-container {
+            margin-top: 30px;
+        }
+
+        .speaker-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #00d2fc;
+            transition: transform 0.2s;
+        }
+
+        .speaker-btn:hover {
+            transform: scale(1.2);
+        }
+
+        /* Dialog Pesan Positif */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 32, 39, 0.85);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            color: #1e3c72;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+            color: #2a5298;
+        }
+
+        .modal-content p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .close-btn {
+            background-color: #2a5298;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mari Belajar Melupakannya</h1>
+        <p>Apakah kamu siap untuk berdamai dengan masa lalu dan membuka lembaran baru hari ini?</p>
+        
+        <div class="btn-wrapper" id="btn-area">
+            <button id="btn-mau" class="btn">Mau</button>
+            <button id="btn-tidak" class="btn">Tidak</button>
+        </div>
+
+        <div class="speaker-container">
+            <button class="speaker-btn" id="speaker-icon" onclick="toggleMusic()">🔊</button>
+            <p style="font-size: 0.8rem; margin-top: 5px; color: #a0c4ff;">Klik speaker untuk musik relaksasi</p>
+        </div>
+    </div>
+
+    <div id="modal-pesan" class="modal">
+        <div class="modal-content">
+            <h2>Pilihan yang Hebat! 🌟</h2>
+            <p>Melupakan bukan berarti menghapus kenangan, melainkan mengikhlaskan agar langkahmu terasa lebih ringan. Kamu berhak bahagia, dan hari baru yang lebih indah sedang menantimu di depan!</p>
+            <button class="close-btn" onclick="tutupModal()">Mulai Langkah Baru</button>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar musik.
+    </audio>
+
+    <script>
+        const btnTidak = document.getElementById('btn-tidak');
+        const btnMau = document.getElementById('btn-mau');
+        const modal = document.getElementById('modal-pesan');
+        const bgMusic = document.getElementById('bg-music');
+        const speakerIcon = document.getElementById('speaker-icon');
+
+        // Fungsi agar tombol "Tidak" kabur/menghindar saat didekati kursor (mouse) atau disentuh (layar hp)
+        function lari() {
+            // Batas maksimal pergerakan agar tidak keluar dari layar
+            const maxX = window.innerWidth - btnTidak.offsetWidth - 20;
+            const maxY = window.innerHeight - btnTidak.offsetHeight - 20;
+
+            // Mengacak posisi koordinat X dan Y baru
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // Mengubah posisi tombol menjadi absolute di seluruh layar agar bebas kabur
+            btnTidak.style.position = 'fixed';
+            btn離開 = btnTidak.style.left = randomX + 'px';
+            btnTidak.style.top = randomY + 'px';
+        }
+
+        // Jalankan fungsi lari saat kursor mendekat atau layar disentuh
+        btnTidak.addEventListener('mouseover', lari);
+        btnTidak.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Mencegah klik tidak sengaja di layar sentuh
+            lari();
+        });
+
+        // Event saat tombol "Mau" ditekan
+        btnMau.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+
+        // Menutup modal pesan positif
+        function tutupModal() {
+            modal.style.display = 'none';
+            // Kembalikan tombol Tidak ke posisi semula jika ingin mencoba lagi
+            btnTidak.style.position = 'absolute';
+            btnTidak.style.right = '25%';
+            btn離開 = btnTidak.style.top = 'auto';
+        }
+
+        // Kontrol Musik/Speaker
+        let isPlaying = false;
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                speakerIcon.innerText = "🔇";
+            } else {
+                bgMusic.play().catch(error => {
+                    console.log("Interaksi browser memblokir putar otomatis musik pertama kali.");
+                });
+                speakerIcon.innerText = "🔊";
+            }
+            isPlaying = !isPlaying;
+        }
+    </script>
+</body>
+</html>
